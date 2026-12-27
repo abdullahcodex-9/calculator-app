@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator App</title>
+  <meta name="description" content="A clean, responsive, fully working calculator web app with keyboard support, scientific mode, calculation history, and light/dark themes.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="calculator" aria-label="Calculator">
+      <header class="toolbar">
+        <div class="toolbar-brand">Calculator</div>
+        <div class="toolbar-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="sci-toggle"
+            aria-label="Toggle scientific functions"
+            aria-pressed="false"
+            title="Scientific mode (S)"
+          >
+            <span>f(x)</span>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            id="history-toggle"
+            aria-label="Toggle calculation history"
+            aria-pressed="false"
+            title="History (H)"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M12 7v5l4 2"></path>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Toggle light or dark theme"
+            title="Switch theme (T)"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="display" id="display-area" role="region" aria-label="Calculator display">
+        <div class="expression-row">
+          <div class="expression" id="expression" aria-live="polite">&nbsp;</div>
+          <button type="button" class="copy-btn" id="copy-btn" aria-label="Copy result" title="Copy result">
+            Copy
+          </button>
+        </div>
+        <div class="result" id="result" aria-live="assertive">0</div>
+        <div class="status-toast" id="status-toast" aria-live="polite"></div>
+      </div>
+
+      <div class="scientific-bar" id="scientific-bar" hidden>
+        <button type="button" class="btn btn-sci" data-action="insert" data-value="(" aria-label="Open parenthesis">(</button>
+        <button type="button" class="btn btn-sci" data-action="insert" data-value=")" aria-label="Close parenthesis">)</button>
+        <button type="button" class="btn btn-sci" data-action="func" data-value="sqrt" aria-label="Square root">&radic;x</button>
+        <button type="button" class="btn btn-sci" data-action="func" data-value="square" aria-label="Square">x&sup2;</button>
+        <button type="button" class="btn btn-sci" data-action="operator" data-value="^" aria-label="Power">x<sup>y</sup></button>
+        <button type="button" class="btn btn-sci" data-action="func" data-value="reciprocal" aria-label="Reciprocal">1/x</button>
+        <button type="button" class="btn btn-sci" data-action="insert" data-value="π" aria-label="Pi">&pi;</button>
+        <button type="button" class="btn btn-sci" data-action="negate" aria-label="Toggle sign">&plusmn;</button>
+      </div>
+
+      <div class="keypad" role="group" aria-label="Calculator keypad">
+        <button type="button" class="btn btn-util" data-action="clear" aria-label="All clear">AC</button>
+        <button type="button" class="btn btn-util" data-action="backspace" aria-label="Backspace">&#9003;</button>
+        <button type="button" class="btn btn-util" data-action="operator" data-value="%" aria-label="Percent">%</button>
+        <button type="button" class="btn btn-op" data-action="operator" data-value="÷" aria-label="Divide">&divide;</button>
+
+        <button type="button" class="btn btn-num" data-action="digit" data-value="7">7</button>
+        <button type="button" class="btn btn-num" data-action="digit" data-value="8">8</button>
+        <button type="button" class="btn btn-num" data-action="digit" data-value="9">9</button>
+        <button type="button" class="btn btn-op" data-action="operator" data-value="×" aria-label="Multiply">&times;</button>
+
+        <button type="button" class="btn btn-num" data-action="digit" data-value="4">4</button>
+        <button type="button" class="btn btn-num" data-action="digit" data-value="5">5</button>
+        <button type="button" class="btn btn-num" data-action="digit" data-value="6">6</button>
+        <button type="button" class="btn btn-op" data-action="operator" data-value="−" aria-label="Subtract">&minus;</button>
+
+        <button type="button" class="btn btn-num" data-action="digit" data-value="1">1</button>
+        <button type="button" class="btn btn-num" data-action="digit" data-value="2">2</button>
+        <button type="button" class="btn btn-num" data-action="digit" data-value="3">3</button>
+        <button type="button" class="btn btn-op" data-action="operator" data-value="+" aria-label="Add">+</button>
+
+        <button type="button" class="btn btn-num" data-action="negate" aria-label="Toggle sign">&plusmn;</button>
+        <button type="button" class="btn btn-num" data-action="digit" data-value="0">0</button>
+        <button type="button" class="btn btn-num" data-action="decimal" aria-label="Decimal point">.</button>
+        <button type="button" class="btn btn-eq" data-action="equals" aria-label="Equals">=</button>
+      </div>
+
+      <footer class="hint">
+        Keyboard supported: <code>0-9</code> <code>+ - * /</code> <code>Enter</code> <code>Backspace</code> <code>Esc</code>
+      </footer>
+    </section>
+
+    <aside class="history-panel" id="history-panel" aria-label="Calculation history" hidden>
+      <div class="history-header">
+        <h2>History</h2>
+        <button type="button" class="clear-history-btn" id="clear-history-btn">Clear</button>
+      </div>
+      <div class="history-list" id="history-list">
+        <p class="history-empty">No calculations yet.</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="calculator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
